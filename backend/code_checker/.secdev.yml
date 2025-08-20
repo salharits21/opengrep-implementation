@@ -1,0 +1,16 @@
+# URL ke repositori Git yang berisi aturan Semgrep.
+# Jika terdapat 'rules_repo', 'rules_path' di bawah akan diabaikan.
+# rules_repo: "https://github.com/semgrep/semgrep-rules"
+
+# Path ke direktori yang berisi aturan Semgrep.
+rules_path: "rules/"
+
+# Blokir commit HANYA jika ditemukan isu dengan severity ini atau lebih tinggi.
+# Pilihan: INFO, WARNING, ERROR
+min_severity: "WARNING"
+
+# Daftar file atau folder yang akan diabaikan saat pemindaian.
+exclude:
+  - "vendor/"
+  - "**/*_test.go"
+  - "rules/"
