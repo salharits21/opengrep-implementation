@@ -1,0 +1,493 @@
+{
+  "version": "1.8.5",
+  "results": [
+    {
+      "check_id": "rules.python.flask.best-practice.use-jsonify",
+      "path": "testfile.py",
+      "start": {
+        "line": 13,
+        "col": 12,
+        "offset": 249
+      },
+      "end": {
+        "line": 13,
+        "col": 42,
+        "offset": 279
+      },
+      "extra": {
+        "metavars": {
+          "$X": {
+            "start": {
+              "line": 11,
+              "col": 5,
+              "offset": 192
+            },
+            "end": {
+              "line": 11,
+              "col": 15,
+              "offset": 202
+            },
+            "abstract_content": "safe_route"
+          },
+          "$JSONDUMPS": {
+            "start": {
+              "line": 13,
+              "col": 12,
+              "offset": 249
+            },
+            "end": {
+              "line": 13,
+              "col": 42,
+              "offset": 279
+            },
+            "abstract_content": "json.dumps({\"received\"data})"
+          },
+          "$...VAR": {
+            "start": {
+              "line": 13,
+              "col": 23,
+              "offset": 260
+            },
+            "end": {
+              "line": 13,
+              "col": 41,
+              "offset": 278
+            },
+            "abstract_content": "{\"received\"data}"   
+          }
+        },
+        "message": "flask.jsonify() is a Flask helper method which handles the correct  settings for returning JSON from Flask routes",
+        "fix": "flask.jsonify({\"received\": data})",  
+        "metadata": {
+          "category": "best-practice",
+          "technology": [
+            "flask"
+          ],
+          "references": [
+            "https://flask.palletsprojects.com/en/2.2.x/api/#flask.json.jsonify"
+          ]
+        },
+        "severity": "ERROR",
+        "fingerprint": "4a9757464f98d0b173f73811afcb19e7c40da4e521fe0bb828f25731dbf214b00fdaa64e6159e543ec15636ddd9462fd73250f08108cb5c0c6547c0a98a1d6e7_0",
+        "lines": "    return json.dumps({\"received\": data})",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.flask.security.insecure-deserialization",
+      "path": "testfile.py",
+      "start": {
+        "line": 19,
+        "col": 11,
+        "offset": 428
+      },
+      "end": {
+        "line": 19,
+        "col": 28,
+        "offset": 445
+      },
+      "extra": {
+        "metavars": {
+          "$X": {
+            "start": {
+              "line": 17,
+              "col": 5,
+              "offset": 364
+            },
+            "end": {
+              "line": 17,
+              "col": 20,
+              "offset": 379
+            },
+            "abstract_content": "bad_pickle_load"      
+          },
+          "$FUNC": {
+            "start": {
+              "line": 19,
+              "col": 18,
+              "offset": 435
+            },
+            "end": {
+              "line": 19,
+              "col": 22,
+              "offset": 439
+            },
+            "abstract_content": "load"
+          }
+        },
+        "message": "Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try to avoid serializing whole objects. Consider instead using a serializer such as JSON.",
+        "metadata": {
+          "owasp": [
+            "A08:2017 - Insecure Deserialization",     
+            "A08:2021 - Software and Data Integrity Failures"
+          ],
+          "cwe": [
+            "CWE-502: Deserialization of Untrusted Data"
+          ],
+          "references": [
+            "https://docs.python.org/3/library/pickle.html"
+          ],
+          "category": "security",
+          "technology": [
+            "flask"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "audit"
+          ],
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "confidence": "LOW"
+        },
+        "severity": "ERROR",
+        "fingerprint": "4816382e1348260a4d9eefc6a1ee070246754a9d3ed97216da8341a9e37bae36b008449419f724d8838a6b20b9c69a34e643001cbea9e6c00cbe832d3fcb859e_0",
+        "lines": "    obj = pickle.load(file)  # Insecure",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.lang.security.deserialization.avoid-pickle",
+      "path": "testfile.py",
+      "start": {
+        "line": 19,
+        "col": 11,
+        "offset": 428
+      },
+      "end": {
+        "line": 19,
+        "col": 28,
+        "offset": 445
+      },
+      "extra": {
+        "metavars": {
+          "$FUNC": {
+            "start": {
+              "line": 19,
+              "col": 18,
+              "offset": 435
+            },
+            "end": {
+              "line": 19,
+              "col": 22,
+              "offset": 439
+            },
+            "abstract_content": "load"
+          }
+        },
+        "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+        "metadata": {
+          "owasp": [
+            "A08:2017 - Insecure Deserialization",     
+            "A08:2021 - Software and Data Integrity Failures"
+          ],
+          "cwe": [
+            "CWE-502: Deserialization of Untrusted Data"
+          ],
+          "references": [
+            "https://docs.python.org/3/library/pickle.html"
+          ],
+          "category": "security",
+          "technology": [
+            "python"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "audit"
+          ],
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "confidence": "LOW"
+        },
+        "severity": "WARNING",
+        "fingerprint": "085a91802c701f09e4a73348b77ac218af6cf84b4d75b2ec533e8550ff92a805a5e41be3c0300df07bf78d6924372d6adb1a4b4e681114cef2c6934723bbb813_0",
+        "lines": "    obj = pickle.load(file)  # Insecure",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.flask.security.insecure-deserialization",
+      "path": "testfile.py",
+      "start": {
+        "line": 26,
+        "col": 11,
+        "offset": 620
+      },
+      "end": {
+        "line": 26,
+        "col": 29,
+        "offset": 638
+      },
+      "extra": {
+        "metavars": {
+          "$X": {
+            "start": {
+              "line": 24,
+              "col": 5,
+              "offset": 564
+            },
+            "end": {
+              "line": 24,
+              "col": 21,
+              "offset": 580
+            },
+            "abstract_content": "bad_pickle_loads"     
+          },
+          "$FUNC": {
+            "start": {
+              "line": 26,
+              "col": 18,
+              "offset": 627
+            },
+            "end": {
+              "line": 26,
+              "col": 23,
+              "offset": 632
+            },
+            "abstract_content": "loads"
+          }
+        },
+        "message": "Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try to avoid serializing whole objects. Consider instead using a serializer such as JSON.",
+        "metadata": {
+          "owasp": [
+            "A08:2017 - Insecure Deserialization",     
+            "A08:2021 - Software and Data Integrity Failures"
+          ],
+          "cwe": [
+            "CWE-502: Deserialization of Untrusted Data"
+          ],
+          "references": [
+            "https://docs.python.org/3/library/pickle.html"
+          ],
+          "category": "security",
+          "technology": [
+            "flask"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "audit"
+          ],
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "confidence": "LOW"
+        },
+        "severity": "ERROR",
+        "fingerprint": "79554934fa7f63e12b728d479809f33b018b52e3f30a3985c007f007729166ff1cab927af2d86e80dd3386a2ba437668b7cacba2b89ae50759df1a782ecd8da9_0",
+        "lines": "    obj = pickle.loads(data)  # Insecure",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.lang.security.deserialization.avoid-pickle",
+      "path": "testfile.py",
+      "start": {
+        "line": 26,
+        "col": 11,
+        "offset": 620
+      },
+      "end": {
+        "line": 26,
+        "col": 29,
+        "offset": 638
+      },
+      "extra": {
+        "metavars": {
+          "$FUNC": {
+            "start": {
+              "line": 26,
+              "col": 18,
+              "offset": 627
+            },
+            "end": {
+              "line": 26,
+              "col": 23,
+              "offset": 632
+            },
+            "abstract_content": "loads"
+          }
+        },
+        "message": "Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data could be manipulated to run arbitrary code. Instead, consider serializing the relevant data as JSON or a similar text-based serialization format.",
+        "metadata": {
+          "owasp": [
+            "A08:2017 - Insecure Deserialization",     
+            "A08:2021 - Software and Data Integrity Failures"
+          ],
+          "cwe": [
+            "CWE-502: Deserialization of Untrusted Data"
+          ],
+          "references": [
+            "https://docs.python.org/3/library/pickle.html"
+          ],
+          "category": "security",
+          "technology": [
+            "python"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "audit"
+          ],
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "confidence": "LOW"
+        },
+        "severity": "WARNING",
+        "fingerprint": "4fe10afc19c5f111899f22f22024775e58c1676a352fca3f91ee973762641afa1e7f923765598e515264eccf94363d9831adfd3c9afc202a9e876f28a638cea6_0",
+        "lines": "    obj = pickle.loads(data)  # Insecure",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.flask.security.insecure-deserialization",
+      "path": "testfile.py",
+      "start": {
+        "line": 33,
+        "col": 11,
+        "offset": 823
+      },
+      "end": {
+        "line": 33,
+        "col": 26,
+        "offset": 838
+      },
+      "extra": {
+        "metavars": {
+          "$X": {
+            "start": {
+              "line": 31,
+              "col": 5,
+              "offset": 754
+            },
+            "end": {
+              "line": 31,
+              "col": 18,
+              "offset": 767
+            },
+            "abstract_content": "bad_yaml_load"        
+          }
+        },
+        "message": "Detected the use of an insecure deserialization library in a Flask route. These libraries are prone to code execution vulnerabilities. Ensure user data does not enter this function. To fix this, try to avoid serializing whole objects. Consider instead using a serializer such as JSON.",
+        "metadata": {
+          "owasp": [
+            "A08:2017 - Insecure Deserialization",     
+            "A08:2021 - Software and Data Integrity Failures"
+          ],
+          "cwe": [
+            "CWE-502: Deserialization of Untrusted Data"
+          ],
+          "references": [
+            "https://docs.python.org/3/library/pickle.html"
+          ],
+          "category": "security",
+          "technology": [
+            "flask"
+          ],
+          "cwe2022-top25": true,
+          "cwe2021-top25": true,
+          "subcategory": [
+            "audit"
+          ],
+          "likelihood": "LOW",
+          "impact": "MEDIUM",
+          "confidence": "LOW"
+        },
+        "severity": "ERROR",
+        "fingerprint": "0a9c8c0b4da550339ed548ddd7869526afb7113351f03e9b2feb245fe1363730ce852842a81173657b92de64c70cc85206fea68bb21bc9efacaebbbb02d1345e_0",
+        "lines": "    obj = yaml.load(data)  # Insecure",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    },
+    {
+      "check_id": "rules.python.flask.security.audit.debug-enabled",
+      "path": "testfile.py",
+      "start": {
+        "line": 44,
+        "col": 5,
+        "offset": 1101
+      },
+      "end": {
+        "line": 44,
+        "col": 24,
+        "offset": 1120
+      },
+      "extra": {
+        "metavars": {
+          "$APP": {
+            "start": {
+              "line": 44,
+              "col": 5,
+              "offset": 1101
+            },
+            "end": {
+              "line": 44,
+              "col": 8,
+              "offset": 1104
+            },
+            "abstract_content": "app",
+            "propagated_value": {
+              "svalue_start": {
+                "line": 7,
+                "col": 7,
+                "offset": 93
+              },
+              "svalue_end": {
+                "line": 7,
+                "col": 22,
+                "offset": 108
+              },
+              "svalue_abstract_content": "Flask(__name__)"
+            }
+          }
+        },
+        "message": "Detected Flask app with debug=True. Do not deploy to production with this flag enabled as it will leak sensitive information. Instead, consider using Flask configuration variables or setting 'debug' using system environment variables.",
+        "metadata": {
+          "cwe": [
+            "CWE-489: Active Debug Code"
+          ],
+          "owasp": "A06:2017 - Security Misconfiguration",
+          "references": [
+            "https://labs.detectify.com/2015/10/02/how-patreon-got-hacked-publicly-exposed-werkzeug-debugger/"
+          ],
+          "category": "security",
+          "technology": [
+            "flask"
+          ],
+          "subcategory": [
+            "vuln"
+          ],
+          "likelihood": "HIGH",
+          "impact": "MEDIUM",
+          "confidence": "HIGH"
+        },
+        "severity": "WARNING",
+        "fingerprint": "205e0e066134c1ee0f020c547f8904f9c9a6f3a2745c18d1401a395ce99a52c843be56dff1a2f6bd69eba51fb87d0b5ab2c6e95a41a518de49c21c704ebc0759_0",
+        "lines": "    app.run(debug=True)",
+        "is_ignored": false,
+        "validation_state": "NO_VALIDATOR",
+        "engine_kind": "OSS"
+      }
+    }
+  ],
+  "errors": [],
+  "paths": {
+    "scanned": [
+      "testfile.py"
+    ]
+  },
+  "interfile_languages_used": [],
+  "skipped_rules": []
+}
